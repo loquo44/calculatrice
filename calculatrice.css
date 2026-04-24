@@ -1,0 +1,90 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: black;
+}
+
+.calculatrice{
+    background: black;
+    padding: 30px;
+    border-radius: 10px;
+    width: 220px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.calculatrice::after{
+    content: "";
+    position:absolute;
+    background: linear-gradient(45deg,red,orange,yellow,green,cyan,blue,purple,red);
+    background-size: 400%;
+    width: 105%;
+    height: 105%;
+    top: -2%;
+    left: -2%;
+    z-index: -1;
+    filter: blur(10px);
+    animation: gloweffect 20s linear infinite;
+    opacity: 0;
+    transition: opacity 500ms ease-in-out;
+}
+
+.calculatrice:hover::after{
+    opacity: 1;
+}
+
+@keyframes gloweffect {
+    0% {background-position: 0 0;}
+    50% {background-position: 400% 0;}
+    100% {background-position: 0 0;}
+}
+
+#display{
+    width: 100%;
+    height: 50px;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    text-align: right;
+    padding: 10px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(27, 27, 27);
+    color: aliceblue;
+}
+
+.buttons{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+    width: 100%;
+    justify-items: center;
+}
+
+button{
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: rgb(48, 48, 48);
+    color: white;
+}
+
+button:hover{
+    background: purple;
+}
+
+.equal{
+    background: rgb(110, 40, 40);
+}
+
+.zero{
+    grid-column: span 2;
+}
